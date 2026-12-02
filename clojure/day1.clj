@@ -1,5 +1,4 @@
-(ns day1
-  (:require [aoc]))
+(ns day1)
 
 (defn solve [input sort-frequencies]
   (->> input

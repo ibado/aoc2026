@@ -1,11 +1,8 @@
 (ns day2
   (:require [clojure.string :as str]))
 
-(def pattern "roygbv")
-
-(defn- steps-next [idx char]
-  (let [target (str/index-of pattern char)
-        diff (- target idx)]
+(defn- steps-next [curr next]
+  (let [diff (- next curr)]
     (cond
       (zero? diff) 6
       (neg? diff) (+ 6 diff)
@@ -14,8 +11,9 @@
 (defn part1 [input]
   (first
    (reduce (fn [[cnt curr] target]
-             (let [steps (steps-next curr target)]
-               [(+ cnt steps) (str/index-of pattern target)]))
+             (let [next (str/index-of "roygbv" target)
+                   steps (steps-next curr next)]
+               [(+ cnt steps) next]))
            [0 0]
            (first input))))
 
