@@ -4,8 +4,7 @@
 (def right [0 1])
 
 (defn- count-squares1 [{:keys [mx rows cols]} [x y :as point]]
-  (loop [[nx ny :as next] (grid/sum-point point right)
-         cnt 0]
+  (loop [[nx ny :as next] (grid/sum-point point right) cnt 0]
     (if (grid/in-range next rows cols)
       (recur (grid/sum-point next right)
              (if
@@ -18,8 +17,7 @@
       cnt)))
 
 (defn- count-squares2 [{:keys [mx rows cols]} [x y :as point]]
-  (loop [[nx ny :as next] (grid/sum-point point right)
-         cnt 0]
+  (loop [[nx ny :as next] (grid/sum-point point right) cnt 0]
     (if (grid/in-range next rows cols)
       (recur (if (= ny (dec cols))
                [(inc nx) (inc y)]
