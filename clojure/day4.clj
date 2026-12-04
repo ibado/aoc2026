@@ -1,5 +1,6 @@
 (ns day4
-  (:require [clojure.math.combinatorics :as combo]))
+  (:require [clojure.string :as str]
+            [clojure.math.combinatorics :as combo]))
 
 (defn- test-barcode [b1 b2]
   (every? identity
@@ -30,4 +31,19 @@
 (defn part1 [input]
   (reduce (fn [cnt it] (+ cnt (count-prints it))) 0 input))
 
-(defn part2 [input] 0)
+(defn- match [barcode n]
+  (let [barcode-len (count barcode)
+        barcode-ext (rem barcode-len n)]
+    (->>  (apply str (repeat barcode-ext \?))
+          (str barcode)
+          (partition n)
+          (apply map list)
+          (map (fn [l] (filter #(not= \? %) l)))
+          (filter #(not= (count (distinct %)) 1))
+          (every? empty?))))
+
+(defn part2 [input]
+  (let [barcode (str/join input) len (count barcode)]
+    (loop [i 1]
+      (if (and (< i len) (not (match barcode i)))
+        (recur (inc i)) i))))
