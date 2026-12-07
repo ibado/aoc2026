@@ -5,6 +5,9 @@
 
 (defn sum-point [[x1 y1] [x2 y2]] [(+ x1 x2) (+ y1 y2)])
 
+(defn mid-point [[x1 y1] [x2 y2]]
+  [(quot (+ x1 x2) 2) (quot (+ y1 y2) 2)])
+
 (defn in-range
   ([[x1 y1] n] (in-range [x1 y1] n n))
   ([[x1 y1] xmax ymax] (and (<= 0 x1 xmax) (<= 0 y1 ymax))))
