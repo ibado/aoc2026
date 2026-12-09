@@ -1,11 +1,12 @@
 (ns day8
   (:require [clojure.string :as str]))
 
+(defn- parse-input [input]
+  (let [[seed start len] (map #(last (str/split % #": ")) input)]
+    [seed (parse-long start) (parse-long len)]))
+
 (defn part1 [input]
-  (let [words (map #(str/split % #" ") input)
-        seed (last (first words))
-        start (parse-long (last (second words)))
-        len (parse-long (last (last words)))
+  (let [[seed start len] (parse-input input)
         target-len (+ start len)]
     (loop [stream seed
            fst 0
@@ -17,4 +18,20 @@
          (inc snd))
         (subs stream (dec start) (dec (+ start len)))))))
 
-(defn part2 [input] 0)
+(defn- char-at [i seed]
+  (let [len (count seed)]
+    (if (< i len)
+      (subs seed i (inc i))
+      (let [m (- i len)
+            k (quot (inc (long (.sqrt (biginteger (inc (* 8 m)))))) 2)
+            j (- i (+ len (quot (* k (dec k)) 2)))]
+        (recur (- (* 2 k) 2 j) seed)))))
+
+(defn part2 [input]
+  (let [[seed start len] (parse-input input)
+        start (+ 100000000000000 start)
+        target-len (+ start len)]
+    (->> (range (dec start) (dec target-len))
+         (map #(char-at % seed))
+         (apply str))))
+
