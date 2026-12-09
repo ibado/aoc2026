@@ -1,7 +1,9 @@
 (ns grid)
 
-(def dirs
-  [[0 1] [1 0] [0 -1] [-1 0] [1 1] [-1 -1] [1 -1] [-1 1]])
+(def orthogonals [[0 1] [1 0] [0 -1] [-1 0]])
+(def diagonals [[1 1] [-1 -1] [1 -1] [-1 1]])
+
+(def dirs (into orthogonals diagonals))
 
 (defn sum-point [[x1 y1] [x2 y2]] [(+ x1 x2) (+ y1 y2)])
 
