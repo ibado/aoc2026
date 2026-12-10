@@ -23,4 +23,7 @@
 (defn points [{:keys [rows cols]}]
   (for [i (range rows) j (range cols)] [i j]))
 
-
+(defn find-all
+  "find all points in the grid that have value of c"
+  [{mx :mx :as g} c]
+  (filter #(= (get-in mx %) c) (points g)))
